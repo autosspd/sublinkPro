@@ -11,13 +11,11 @@ import LogoSection from '../LogoSection';
 import Breadcrumbs from 'ui-component/extended/Breadcrumbs';
 import ProfileSection from './ProfileSection';
 import NotificationSection from './NotificationSection';
-import DonationSection from './DonationSection';
 import SkillDownloadSection from './SkillDownloadSection';
 import ThemeModeSection from './ThemeModeSection';
 import LanguageSection from './LanguageSection';
 import useResolvedColorScheme from 'hooks/useResolvedColorScheme';
 import { getHeaderTriggerTokens } from './headerPopoverTokens';
-import { donationConfig } from 'config/donation';
 
 import { handlerDrawerOpen, useGetMenuMaster } from 'api/menu';
 
@@ -34,7 +32,7 @@ export default function Header() {
 
   const { menuMaster } = useGetMenuMaster();
   const drawerOpen = menuMaster.isDashboardDrawerOpened;
-  const sidebarAccent = theme.palette[donationConfig.headerIconColor].main;
+  const sidebarAccent = theme.palette.primary.main;
   const { triggerColor, triggerSurface, triggerBorder, activeSurface, activeBorder } = getHeaderTriggerTokens(
     theme,
     isDark,
@@ -84,9 +82,6 @@ export default function Header() {
       <Box sx={{ flexGrow: 1, minWidth: 0 }}>
         {!downMD && <Breadcrumbs card={false} title={false} icon={false} sx={{ ml: 5, mb: 0 }} />}
       </Box>
-
-      {/* donation */}
-      <DonationSection />
 
       {/* AI skill download - desktop only */}
       <Box sx={{ display: { xs: 'none', md: 'block' } }}>
