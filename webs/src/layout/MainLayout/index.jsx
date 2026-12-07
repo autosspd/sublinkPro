@@ -13,7 +13,6 @@ import Footer from './Footer';
 import Header from './Header';
 import Sidebar from './Sidebar';
 import MainContentStyled from './MainContentStyled';
-import StarGuideDialog from 'ui-component/StarGuideDialog';
 import GeoIPWarningDialog from 'ui-component/GeoIPWarningDialog';
 import TaskProgressFab from 'components/TaskProgressFab';
 
@@ -47,10 +46,7 @@ export default function MainLayout() {
   if (menuMasterLoading) return <Loader />;
 
   return (
-    <Box sx={{ '--shell-header-height': { xs: '60px', md: '64px' } }}>
-      {/* Star 引导弹窗 */}
-      <StarGuideDialog />
-
+    <Box sx={{ display: 'flex' }}>
       {/* GeoIP 缺失提示 */}
       <GeoIPWarningDialog />
 
